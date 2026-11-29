@@ -48,7 +48,7 @@ export function SelectedProducts() {
     const detail = STUDIO_PRODUCTS[product.name];
     return <BrandReveal as="article" delay={(index % 2) * 0.1} className={`echo-product echo-product-${detail.tone}`} key={product.name}>
       <ProductStage name={product.name} media={detail.media}>
-        <Link href={product.href} className="echo-art-caption" aria-label={`Visit ${product.name}`}><ProductIcon product={product} size={34} /><span>{product.name}</span><ArrowUpRight size={18} aria-hidden="true" /></Link>
+        <Link href={product.href} className="echo-art-caption" aria-label={`Visit ${product.name}`}>{product.icon ? <ProductIcon product={product} size={34} /> : <span className="echo-art-initial" aria-hidden="true">{product.name[0]}</span>}<span>{product.name}</span><ArrowUpRight size={18} aria-hidden="true" /></Link>
       </ProductStage>
       <div className="echo-product-copy"><p className="echo-meta">{detail.category}</p><h3><Link href={product.href}>{detail.title}</Link></h3><p>{detail.description}</p></div>
     </BrandReveal>;

@@ -69,8 +69,8 @@ export function BrandHero({ lines, children }) {
   </section>;
 }
 
-function ProductMedia({ media, name }) {
-  return media.video ? <ProductClip media={media} name={name} showControls={false} /> : <Image src={media.src} alt={media.alt} width={media.width} height={media.height} unoptimized sizes="(max-width: 700px) 70vw, 30vw" />;
+function ProductMedia({ media, name, className, sizes = "(max-width: 700px) 70vw, 30vw" }) {
+  return media.video ? <ProductClip media={media} name={name} showControls={false} /> : <Image src={media.src} alt={media.alt} width={media.width} height={media.height} unoptimized sizes={sizes} className={className} />;
 }
 
 export function ProductStage({ name, media, children }) {
@@ -80,6 +80,19 @@ export function ProductStage({ name, media, children }) {
   const mainY = useTransform(scrollYProgress, [0, 1], [42, -32]);
   const secondY = useTransform(scrollYProgress, [0, 1], [70, -12]);
   const rotate = useTransform(scrollYProgress, [0, 1], [-3, 1]);
+
+  const backdropY = useTransform(scrollYProgress, [0, 1], [18, -18]);
+
+  if (media.title) {
+    return <div ref={ref} className="echo-product-art echo-showcase-art">
+      <motion.div className="echo-showcase-backdrop" style={isMotionEnabled ? { y: backdropY } : undefined}>
+        {media.primary && <ProductMedia media={media.primary} name={name} sizes="(max-width: 700px) 90vw, 50vw" />}
+        {media.alternate && <ProductMedia media={media.alternate} name={name} className="echo-showcase-alternate" sizes="(max-width: 700px) 90vw, 50vw" />}
+        <div className="echo-showcase-title" aria-hidden="true"><span>{media.title}</span></div>
+      </motion.div>
+      {children}
+    </div>;
+  }
 
   if (media.primary.isCover) {
     return <div ref={ref} className="echo-product-art echo-cover-art">
