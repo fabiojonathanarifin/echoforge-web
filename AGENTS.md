@@ -12,7 +12,7 @@
 - Product captures are real app media, never recreated interfaces. Oaktally, ReadersGuild, and Protos use R2 custom domains; Airlophone uses its existing public recording. Oarsworn's full-width showcase uses a gameplay still from its R2 media domain and the app icon from its site. New hosted media belongs in R2.
 - `lib/studioFounder.js` owns factual founder text and the supplied dark portrait, hosted in R2 at `media.oaktally.app/echoforge/2026-11-05/`. `FounderPortrait` uses a consistent 4:5 crop and `STUDIO_FOUNDER.name` for the public caption. Full legal-name data remains separate.
 - `lib/studioLegal.js` owns existing policy destinations. Legal policy contents are unchanged.
-- EchoForge is the public brand operated by Pelagos Hill LLC. Lumens and Townscape link to operator and support details on /legal. Do not infer a current city from legacy bios.
+- EchoForge is the public brand operated by Pelagos Hill LLC. Lumens and Township link to operator and support details on /legal. Do not infer a current city from legacy bios.
 - Almanack is hidden from catalog and legal navigation; existing redirects remain in `next.config.mjs`.
 
 ## Motion and branding
