@@ -18,9 +18,9 @@ html:has(.echo-studio) body { background-color: var(--background); transition: n
   --echo-art-air: #171b21;
   --echo-art-read: #231e1b;
   --echo-art-protos: #1f2120;
-  --echo-lumens-amber: #ffb56c;
-  --echo-lumens-light: #ffe2b0;
-  --echo-lumens-shadow: #23130d;
+  --echo-lumen-mint: #9ed8b9;
+  --echo-lumen-light: #f3efe2;
+  --echo-lumen-shadow: #103d3d;
   --echo-showcase-duration: 420ms;
   --echo-radius: 12px;
   --echo-body: clamp(.94rem, 1.1vw, 1.05rem);
@@ -108,7 +108,7 @@ html:has(.echo-studio) body { background-color: var(--background); transition: n
 .echo-showcase-backdrop > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 78% 54%; }
 .echo-showcase-alternate { opacity: 0; transition: opacity var(--echo-showcase-duration) var(--echo-ease); }
 .echo-showcase-art:focus-within .echo-showcase-alternate { opacity: 1; }
-.echo-product-lumens .echo-showcase-art { background: var(--echo-lumens-shadow); }
+.echo-product-lumen .echo-showcase-art { background: var(--echo-lumen-shadow); }
 .echo-showcase-title {
   position: absolute;
   inset: 0;
@@ -117,14 +117,14 @@ html:has(.echo-studio) body { background-color: var(--background); transition: n
   overflow: hidden;
   pointer-events: none;
 }
-.echo-product-lumens .echo-showcase-title {
-  background: radial-gradient(ellipse at 50% 56%, color-mix(in srgb, var(--echo-lumens-amber) 30%, var(--echo-lumens-shadow)), var(--echo-lumens-shadow) 48%, var(--echo-bg) 90%);
+.echo-product-lumen .echo-showcase-title {
+  background: radial-gradient(ellipse at 50% 56%, color-mix(in srgb, var(--echo-lumen-mint) 30%, var(--echo-lumen-shadow)), var(--echo-lumen-shadow) 48%, var(--echo-bg) 90%);
 }
-.echo-product-lumens .echo-showcase-title::before {
+.echo-product-lumen .echo-showcase-title::before {
   content: "";
   position: absolute;
   inset: -33% -40%;
-  background: repeating-radial-gradient(ellipse at center, transparent 0 22px, color-mix(in srgb, var(--echo-lumens-amber) 18%, transparent) 23px 24px, transparent 25px 42px);
+  background: repeating-radial-gradient(ellipse at center, transparent 0 22px, color-mix(in srgb, var(--echo-lumen-mint) 18%, transparent) 23px 24px, transparent 25px 42px);
   mask-image: radial-gradient(ellipse at center, transparent 13%, var(--echo-bg) 35%, transparent 67%);
   transform: rotate(-14deg);
   transition: transform var(--echo-showcase-duration) var(--echo-ease);
@@ -136,18 +136,18 @@ html:has(.echo-studio) body { background-color: var(--background); transition: n
   letter-spacing: -.055em;
   text-shadow: 0 1px 24px var(--echo-bg);
 }
-.echo-product-lumens .echo-showcase-title span {
+.echo-product-lumen .echo-showcase-title span {
   position: relative;
   padding-left: .16em;
-  color: var(--echo-lumens-light);
+  color: var(--echo-lumen-light);
   font-size: clamp(2rem, 5vw, 5.3rem);
   font-weight: 400;
   letter-spacing: .16em;
   text-transform: uppercase;
-  text-shadow: 0 0 32px color-mix(in srgb, var(--echo-lumens-amber) 65%, transparent);
+  text-shadow: 0 0 32px color-mix(in srgb, var(--echo-lumen-mint) 65%, transparent);
 }
 .echo-showcase-art:focus-within .echo-showcase-title::before { transform: rotate(-9deg) scale(1.08); }
-.echo-art-initial { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--echo-line); border-radius: 8px; color: var(--echo-lumens-light); }
+.echo-art-initial { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--echo-line); border-radius: 8px; color: var(--echo-lumen-light); }
 @media (hover: hover) {
   .echo-showcase-art:hover .echo-showcase-alternate { opacity: 1; }
   .echo-showcase-art:hover .echo-showcase-title::before { transform: rotate(-9deg) scale(1.08); }
