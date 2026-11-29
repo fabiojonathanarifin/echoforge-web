@@ -2,7 +2,7 @@
 
 ## Stack and structure
 - JavaScript, Next.js App Router, React, Tailwind CSS, and the existing Framer Motion dependency.
-- `app/(studio)` contains the public homepage, Apps directory, Studio page, Legal directory, and shared layout.
+- `app/(studio)` contains the public homepage, Products directory, Company page, Legal directory, and shared layout.
 - `components/studio/` owns the black-and-ivory presentation. `app/(studio)/studio.css` scopes design tokens, layout, motion, and responsive rules to `.echo-studio`. Its `:has()` root rule sets the matching overscroll background only on studio pages.
 - Individual product pages, legal policies, admin tools, and APIs remain outside the studio route group. Supabase remains the data/auth layer.
 
@@ -17,17 +17,17 @@
 
 ## Motion and branding
 - `BrandMotion` owns tween-based hero pointer/scroll depth, viewport/background-aware line movement, staggered reveals, and layered product captures. Hero artwork has extra vertical coverage so parallax cannot expose an edge above the divider.
-- `EchoLines` shares the line geometry across hero, About, Studio heading, and footer, with distinct gradient IDs. Secondary motifs are static; About motifs use radial alpha masks to fade without square edges.
+- `EchoLines` shares the line geometry across hero, Company heading, and footer, with distinct gradient IDs. Secondary motifs are static; About motifs use radial alpha masks to fade without square edges.
 - `ProductClip` owns viewport/background pause, reduced-motion autoplay guards, a five-play cap, and playback-error handling. `showControls` defaults to true; the studio passes false. Videos hold their final frame after five plays.
 - `FounderPortrait` uses grayscale by default, restoring color on hover/focus or touch/keyboard toggle. The whole frame scales to 1.03, anchored at the bottom; the image is not internally zoomed. CSS tokens set color to 800ms and growth to 1100ms. Reduced motion removes growth and transitions.
 - `constants/branding.js` owns the chosen Flow mark, ivory/black icon palette, and metadata copy. `BrandMark` and `scripts/generate-brand-assets.mjs` share this source.
-- Run `node scripts/generate-brand-assets.mjs` to regenerate Next.js icons, public favicon variants, and social-preview assets. Metadata cache keys use `flow-1`.
+- Run `node scripts/generate-brand-assets.mjs` to regenerate Next.js icons, public favicon variants, and social-preview assets. Icon cache keys use `flow-1`; social previews use `company-1`.
 - Motion uses explicit timing and easing, never springs. Content remains available before hydration; `useMotionEnabled` preserves matching server/client initial markup.
 
 ## Routing and operations
-- Public routes are `/`, `/apps`, `/studio`, and `/legal`, with indexable metadata and canonical URLs.
-- `lib/studioSeo.js` owns SEO/GEO output built from the catalog: Organization/Person/WebSite JSON-LD (studio layout, via `components/studio/JsonLd.jsx`), the product `ItemList` (`/` and `/apps`), `/llms.txt`, and the sitemap's product and legal routes. Internal catalog `href`s and internal `studioLegal` links enter the sitemap automatically; bump the dates in `app/sitemap.js` when content changes. `SITE_URL` lives in `constants/branding.js`. The public Person uses `STUDIO_FOUNDER.name`, never the full legal name.
-- `/prototype` and `/brand-preview` review URLs redirect to their public equivalents. `/brand-preview/icons` redirects to `/`.
+- Public routes are `/`, `/apps`, `/about`, and `/legal`, with indexable metadata and canonical URLs.
+- `lib/studioSeo.js` owns SEO/GEO output built from the catalog: Organization/Person/WebSite JSON-LD (studio layout, via `components/studio/JsonLd.jsx`), the featured product `ItemList` (`/`) and full product `ItemList` (`/apps`), `/llms.txt`, and the sitemap's product and legal routes. Internal catalog `href`s and internal `studioLegal` links enter the sitemap automatically; bump the dates in `app/sitemap.js` when content changes. `SITE_URL` lives in `constants/branding.js`. The public Person uses `STUDIO_FOUNDER.name`, never the full legal name.
+- `/studio` redirects to `/about`. `/prototype` and `/brand-preview` review URLs redirect to their public equivalents. `/brand-preview/icons` redirects to `/`.
 - Railway builds and starts through the existing package scripts; `start` reads `PORT`. Pushes to `main` trigger the connected deployment.
 - Preserve product/API/admin routes, credentials, and unrelated working-tree changes.
 

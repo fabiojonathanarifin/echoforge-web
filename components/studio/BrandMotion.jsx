@@ -37,8 +37,6 @@ export function BrandHero({ lines, children }) {
   const pointerAnimations = useRef([]);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const lineY = useTransform(scrollYProgress, [0, 1], [0, -135]);
-  const wordY = useTransform(scrollYProgress, [0, 1], [0, 95]);
-  const wordOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.2]);
 
   useEffect(() => {
     const syncVisibility = () => setIsPageVisible(!document.hidden);
@@ -64,7 +62,6 @@ export function BrandHero({ lines, children }) {
     <motion.div className="echo-line-depth" style={{ y: isMotionEnabled ? lineY : 0 }}>
       <motion.div className="echo-line-pointer" style={{ x: isMotionEnabled ? pointerX : 0, y: isMotionEnabled ? pointerY : 0 }}>{lines}</motion.div>
     </motion.div>
-    <motion.div className="echo-hero-wordmark" aria-hidden="true" style={isMotionEnabled ? { y: wordY, opacity: wordOpacity } : undefined}><span>ECHOFORGE</span></motion.div>
     {children}
   </section>;
 }

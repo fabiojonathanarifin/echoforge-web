@@ -1,6 +1,6 @@
 # EchoForge
 
-Independent software studio website, built with Next.js, React, and Tailwind CSS.
+EchoForge company website, built with Next.js, React, and Tailwind CSS.
 
 ## Local development
 
@@ -9,7 +9,7 @@ npm ci
 npm run dev
 ```
 
-The studio is at `/`, with `/apps`, `/studio`, and `/legal`. Product landing pages and authenticated admin tools retain their existing routes. See `PRD.md` and `AGENTS.md` for product and engineering context.
+The company site includes `/`, `/apps`, `/about`, and `/legal`. Product landing pages and authenticated admin tools retain their existing routes. See `PRD.md` and `AGENTS.md` for product and engineering context.
 
 ## Production on Railway
 

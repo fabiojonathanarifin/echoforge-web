@@ -15,10 +15,10 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "/og-image.png?v=flow-1",
+        url: "/og-image.png?v=company-1",
         width: 1200,
         height: 630,
-        alt: "EchoForge | Independent software studio",
+        alt: `${BRAND_NAME} | ${BRAND_DESCRIPTION}`,
       },
     ],
   },
@@ -26,7 +26,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "EchoForge",
     description: BRAND_META_DESCRIPTION,
-    images: ["/og-image.png?v=flow-1"],
+    images: ["/og-image.png?v=company-1"],
   },
   icons: {
     icon: [

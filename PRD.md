@@ -1,14 +1,14 @@
 # EchoForge Web
 
-EchoForge is an independent software studio founded by Fabio Jonathan Arifin. Its website presents its products, introduces the founder, and directs visitors to product websites, support, and legal policies. EchoForge remains the public brand and domain. Pelagos Hill LLC operates EchoForge.
+EchoForge is a software company founded by Fabio Jonathan Arifin. Its website presents its products, introduces the founder, and directs visitors to product websites, support, and legal policies. EchoForge remains the public brand and domain. Pelagos Hill LLC operates EchoForge.
 
 ## Public experience
-- The homepage uses near-black surfaces, warm ivory typography, the Flow mark, and fine flowing lines. It leads with "Independent software studio."
+- The homepage uses near-black surfaces, warm ivory typography, the Flow mark, and fine flowing lines. It leads with "Software for work and life" and links to the featured products.
 - The product gallery leads with Oaktally, Airlophone, ReadersGuild, and Protos, in that order, using their actual screenshots and recordings. Oarsworn follows with a wide coastal gameplay image. Lumen and Township get matching animated features with an audit software title treatment in Lumen’s brand colors and Township's official day and dusk artwork.
-- The remaining products follow in a compact directory, with Kume last. `/apps` includes the full collection.
-- `/studio` introduces the studio and founder with a short factual biography and the supplied dark portrait. Its caption reads "Fabio Jonathan, founder". The portrait starts in black and white, fades into color on hover, and its frame grows gently. Touch and keyboard users can toggle color.
+- The homepage presents featured products. `/apps` has the full collection, with the remaining products in a compact directory and Kume last.
+- `/about` introduces the company and founder with a short factual biography and the supplied dark portrait. Its caption reads "Fabio Jonathan, founder". The portrait starts in black and white, fades into color on hover, and its frame grows gently. Touch and keyboard users can toggle color.
 - Flowing lines recur as an animated hero, a wide fading About motif, and a subtle footer signature. Product showcases stay clear.
-- `/legal` organizes existing privacy and terms links by product. The legal directory lists the studio operator and includes product-specific operator details for Lumen and Township.
+- `/legal` organizes existing privacy and terms links by product. The legal directory lists the company operator and includes product-specific operator details for Lumen and Township.
 - Contact and Get in touch open email addressed to support@echoforge.to.
 - Almanack stays hidden from the catalog and legal navigation. Existing redirects to its independent website remain active.
 
@@ -23,5 +23,5 @@ EchoForge is an independent software studio founded by Fabio Jonathan Arifin. It
 - Product links lead to their existing destinations. Individual products manage their own pricing and subscriptions.
 - Authorized admins retain the Protos promo-code and Aksara tools. API and individual product routes are preserved.
 - Railway hosts the website and deploys from `main`.
-- `/prototype` and `/brand-preview` review links redirect to their corresponding public pages. The retired icon comparison redirects to the homepage.
+- `/studio` redirects to `/about`. `/prototype` and `/brand-preview` review links redirect to their corresponding public pages. The retired icon comparison redirects to the homepage.
 - Flow is used for the header, favicon, device icons, and social previews. Uploaded media belongs in Cloudflare R2.

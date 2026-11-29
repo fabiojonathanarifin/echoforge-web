@@ -2,14 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { products } from "@/lib/products";
-import { STUDIO_PRODUCTS, getProductSummary } from "@/lib/studioProducts";
+import { STUDIO_PRODUCTS, getProductSummary, isFeaturedProduct } from "@/lib/studioProducts";
 import { BrandReveal, ProductStage } from "./BrandMotion";
 
 export function EchoLines({ className = "", variant = "hero" }) {
   const gradientId = `echo-thread-${variant}`;
-  const viewBox = variant === "studio" ? "300 120 1050 700" : "0 0 1600 850";
   return (
-    <svg className={`echo-lines ${className}`} viewBox={viewBox} fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+    <svg className={`echo-lines ${className}`} viewBox="0 0 1600 850" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
       <defs>
         <linearGradient id={gradientId} x1="300" y1="850" x2="1350" y2="0" gradientUnits="userSpaceOnUse">
           <stop stopColor="currentColor" stopOpacity="0" />
@@ -33,7 +32,7 @@ function ProductIcon({ product, size, className }) {
 }
 
 export function ProductCollection({ compact = false }) {
-  const collection = compact ? products.filter(product => !STUDIO_PRODUCTS[product.name]) : products;
+  const collection = compact ? products.filter(product => !isFeaturedProduct(product)) : products;
   return <div className="echo-directory">{collection.map((product, index) => (
     <BrandReveal key={product.name} delay={(index % 2) * 0.08}><Link href={product.href} className="echo-directory-item">
       {product.icon ? <ProductIcon product={product} size={48} className="echo-icon" /> : <span aria-hidden="true" />}
@@ -44,7 +43,7 @@ export function ProductCollection({ compact = false }) {
 }
 
 export function SelectedProducts() {
-  return <div className="echo-selected">{products.filter(product => STUDIO_PRODUCTS[product.name]).map((product, index) => {
+  return <div className="echo-selected">{products.filter(isFeaturedProduct).map((product, index) => {
     const detail = STUDIO_PRODUCTS[product.name];
     return <BrandReveal as="article" delay={(index % 2) * 0.1} className={`echo-product echo-product-${detail.tone}`} key={product.name}>
       <ProductStage name={product.name} media={detail.media}>
