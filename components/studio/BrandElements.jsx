@@ -36,7 +36,7 @@ export function ProductCollection({ compact = false }) {
   const collection = compact ? products.filter(product => !STUDIO_PRODUCTS[product.name]) : products;
   return <div className="echo-directory">{collection.map((product, index) => (
     <BrandReveal key={product.name} delay={(index % 2) * 0.08}><Link href={product.href} className="echo-directory-item">
-      <ProductIcon product={product} size={48} className="echo-icon" />
+      {product.icon ? <ProductIcon product={product} size={48} className="echo-icon" /> : <span aria-hidden="true" />}
       <div><h3>{product.name}</h3><p>{getProductSummary(product)}</p></div>
       <ArrowUpRight size={19} aria-hidden="true" />
     </Link></BrandReveal>

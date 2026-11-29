@@ -4,7 +4,7 @@
 import { SITE_URL } from "@/constants/branding";
 import { getInternalStudioRoutes } from "@/lib/studioSeo";
 
-const CATALOG_UPDATED = new Date("2026-11-21");
+const CATALOG_UPDATED = new Date("2026-11-30");
 const STUDIO_UPDATED = new Date("2026-11-14");
 const VIAL_UPDATED = new Date("2026-06-15");
 const VIAL_FAQ_UPDATED = new Date("2026-06-12");
@@ -22,7 +22,7 @@ export default function sitemap() {
     entry("/", CATALOG_UPDATED, "monthly", 1.0),
     entry("/apps", CATALOG_UPDATED, "monthly", 0.8),
     entry("/studio", STUDIO_UPDATED, "monthly", 0.6),
-    entry("/legal", STUDIO_UPDATED, "yearly", 0.3),
+    entry("/legal", CATALOG_UPDATED, "yearly", 0.3),
   ];
   const vialEntries = [
     entry("/vial/faq", VIAL_FAQ_UPDATED, "monthly", 0.9),

@@ -12,6 +12,7 @@ export const BRAND_COLORS = {
 };
 
 export const BRAND_NAME = "EchoForge";
+export const LEGAL_OPERATOR = "Pelagos Hill LLC";
 export const BRAND_DESCRIPTION = "Independent software studio";
 
 export const BRAND_META_DESCRIPTION = "EchoForge is an independent software studio building Oaktally, Airlophone, ReadersGuild, Protos, and more.";
