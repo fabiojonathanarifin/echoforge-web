@@ -16,15 +16,12 @@ export default function OpenSourcePage() {
         <p>We share tools for building and shipping software. Both projects are free to use and adapt under the MIT license.</p>
       </BrandReveal>
       <div className="echo-directory">
-        {OPEN_SOURCE_REPOSITORIES.map(({ name, href, description, details, installFragment }) => (
+        {OPEN_SOURCE_REPOSITORIES.map(({ name, href, description, details }) => (
           <BrandReveal key={href} as="article" className="echo-source-project">
             <h2>{name}</h2>
             <p>{description}</p>
             <p>{details}</p>
-            <div className="echo-source-actions">
-              <a className="echo-text-link" href={href}>View {name} on GitHub <ArrowUpRight size={17} aria-hidden="true" /></a>
-              <a className="echo-text-link" href={`${href}#${installFragment}`}>Install {name} <ArrowUpRight size={17} aria-hidden="true" /></a>
-            </div>
+            <a className="echo-text-link" href={href}>View {name} on GitHub <ArrowUpRight size={17} aria-hidden="true" /></a>
           </BrandReveal>
         ))}
       </div>
