@@ -29,9 +29,9 @@ export default function Home() {
       <SelectedProducts />
     </section>
     <section id="open-source" aria-labelledby="open-source-heading" className="echo-section echo-wrap">
-      <BrandReveal className="echo-section-heading echo-source-heading">
+      <BrandReveal className="echo-section-heading">
         <h2 id="open-source-heading">Open source</h2>
-        <p>Free to use and adapt under the MIT license.</p>
+        <Link className="echo-text-link" href="/open-source">Explore projects <ArrowUpRight size={17} aria-hidden="true" /></Link>
       </BrandReveal>
       <div className="echo-directory">
         {OPEN_SOURCE_REPOSITORIES.map(({ name, href, description }) => (

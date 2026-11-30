@@ -174,15 +174,18 @@ html:has(.echo-studio) body { background-color: var(--background); transition: n
 .echo-page-heading h1 { font-size: var(--echo-title); line-height: 1.07; letter-spacing: -.045em; font-weight: 400; }
 .echo-directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; }
 .echo-directory-item { display: grid; grid-template-columns: 48px 1fr 19px; align-items: center; gap: 22px; padding-block: 28px; border-top: 1px solid var(--echo-line); }
-.echo-source-heading { align-items: baseline; flex-wrap: wrap; column-gap: 24px; row-gap: 8px; }
-.echo-source-heading p { color: var(--echo-muted); }
+.echo-source-project { border-top: 1px solid var(--echo-line); padding-block: var(--echo-space); }
+.echo-source-project h2 { font-size: var(--echo-heading); font-weight: 400; line-height: 1.2; letter-spacing: -.035em; }
+.echo-source-project p { max-width: 50ch; margin-top: 16px; }
+.echo-source-project p + p { color: var(--echo-muted); }
+.echo-source-actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; margin-top: 20px; }
 .echo-source-link { grid-template-columns: minmax(0, 1fr) 19px; }
 .echo-directory-item:hover, .echo-directory-item:focus-visible { background: var(--echo-surface); }
 .echo-directory .echo-icon { transition: transform 350ms var(--echo-ease); }
 .echo-directory-item:hover .echo-icon { transform: translateY(-3px) rotate(-3deg); }
 .echo-icon { border-radius: 11px; }
 .echo-directory h3 { font-size: 1.05rem; font-weight: 400; }
-.echo-directory p { font-size: .83rem; line-height: 1.6; color: var(--echo-muted); max-width: 43ch; margin-top: 4px; }
+.echo-directory-item p { font-size: .83rem; line-height: 1.6; color: var(--echo-muted); max-width: 43ch; margin-top: 4px; }
 .echo-footer { border-top: 1px solid var(--echo-line); padding-top: 72px; position: relative; isolation: isolate; overflow: hidden; }
 .echo-footer-signature { position: absolute; inset: 0 -16% 0 40%; z-index: -1; opacity: .5; pointer-events: none; }
 .echo-footer-signature .echo-lines { z-index: 0; }

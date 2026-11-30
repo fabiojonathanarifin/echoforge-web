@@ -9,7 +9,7 @@ npm ci
 npm run dev
 ```
 
-The company site includes `/`, `/apps`, `/about`, and `/legal`. Product landing pages and authenticated admin tools retain their existing routes. See `PRD.md` and `AGENTS.md` for product and engineering context.
+The company site includes `/`, `/apps`, `/about`, `/open-source`, and `/legal`. Product landing pages and authenticated admin tools retain their existing routes. See `PRD.md` and `AGENTS.md` for product and engineering context.
 
 ## Production on Railway
 

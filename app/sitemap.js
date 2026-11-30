@@ -22,6 +22,7 @@ export default function sitemap() {
     entry("/", CATALOG_UPDATED, "monthly", 1.0),
     entry("/apps", CATALOG_UPDATED, "monthly", 0.8),
     entry("/about", COMPANY_UPDATED, "monthly", 0.6),
+    entry("/open-source", COMPANY_UPDATED, "monthly", 0.6),
     entry("/legal", CATALOG_UPDATED, "yearly", 0.3),
   ];
   const vialEntries = [
