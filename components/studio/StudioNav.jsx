@@ -5,7 +5,10 @@ import { usePathname } from "next/navigation";
 
 export default function StudioNav() {
   const pathname = usePathname();
-  return <nav aria-label="Main navigation">{[["Products", "apps"], ["Company", "about"]].map(([label, path]) => (
-    <Link key={path} href={`/${path}`} aria-current={pathname === `/${path}` ? "page" : undefined}>{label}</Link>
-  ))}<a href="mailto:support@echoforge.to">Contact <span aria-hidden="true">↗</span></a></nav>;
+  return <nav aria-label="Main navigation">
+    <Link href="/apps" aria-current={pathname === "/apps" ? "page" : undefined}>Products</Link>
+    <Link href="/#open-source">Open source</Link>
+    <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined}>Company</Link>
+    <a href="mailto:support@echoforge.to">Contact <span aria-hidden="true">↗</span></a>
+  </nav>;
 }

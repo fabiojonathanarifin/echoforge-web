@@ -174,6 +174,9 @@ html:has(.echo-studio) body { background-color: var(--background); transition: n
 .echo-page-heading h1 { font-size: var(--echo-title); line-height: 1.07; letter-spacing: -.045em; font-weight: 400; }
 .echo-directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; }
 .echo-directory-item { display: grid; grid-template-columns: 48px 1fr 19px; align-items: center; gap: 22px; padding-block: 28px; border-top: 1px solid var(--echo-line); }
+.echo-source-heading { align-items: baseline; flex-wrap: wrap; column-gap: 24px; row-gap: 8px; }
+.echo-source-heading p { color: var(--echo-muted); }
+.echo-source-link { grid-template-columns: minmax(0, 1fr) 19px; }
 .echo-directory-item:hover, .echo-directory-item:focus-visible { background: var(--echo-surface); }
 .echo-directory .echo-icon { transition: transform 350ms var(--echo-ease); }
 .echo-directory-item:hover .echo-icon { transform: translateY(-3px) rotate(-3deg); }
@@ -239,7 +242,7 @@ html:has(.echo-studio) body { background-color: var(--background); transition: n
   .echo-header { min-height: 108px; padding-block: 14px 4px; flex-wrap: wrap; row-gap: 4px; }
   .echo-wordmark { font-size: .72rem; letter-spacing: .22em; }
   .echo-brand-mark { width: 28px; height: 28px; }
-  .echo-header nav { gap: 20px; font-size: .81rem; width: 100%; justify-content: space-between; }
+  .echo-header nav { gap: clamp(8px, 2.5vw, 20px); font-size: .81rem; width: 100%; justify-content: space-between; }
   .echo-header nav a { min-height: 44px; display: inline-flex; align-items: center; }
   .echo-lines { width: 180%; left: -55%; }
   .echo-hero-bottom { display: block; padding-block: 56px; }
