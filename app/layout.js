@@ -1,5 +1,5 @@
 import "./globals.css";
-import { BRAND_NAME, BRAND_DESCRIPTION, BRAND_META_DESCRIPTION, SITE_URL } from "@/constants/branding";
+import { BRAND_NAME, BRAND_DESCRIPTION, BRAND_HEADLINE, BRAND_META_DESCRIPTION, SITE_URL } from "@/constants/branding";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 export const metadata = {
@@ -15,10 +15,10 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "/og-image.png?v=company-1",
+        url: "/og-image.png?v=company-2",
         width: 1200,
         height: 630,
-        alt: `${BRAND_NAME} | ${BRAND_DESCRIPTION}`,
+        alt: `${BRAND_NAME} | ${BRAND_HEADLINE}`,
       },
     ],
   },
@@ -26,7 +26,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "EchoForge",
     description: BRAND_META_DESCRIPTION,
-    images: ["/og-image.png?v=company-1"],
+    images: ["/og-image.png?v=company-2"],
   },
   icons: {
     icon: [

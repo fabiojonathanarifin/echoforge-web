@@ -21,8 +21,8 @@
 - `EchoLines` shares the line geometry across hero, Company heading, and footer, with distinct gradient IDs. Secondary motifs are static; About motifs use radial alpha masks to fade without square edges.
 - `ProductClip` owns viewport/background pause, reduced-motion autoplay guards, a five-play cap, and playback-error handling. `showControls` defaults to true; the studio passes false. Videos hold their final frame after five plays.
 - `FounderPortrait` uses grayscale by default, restoring color on hover/focus or touch/keyboard toggle. The whole frame scales to 1.03, anchored at the bottom; the image is not internally zoomed. CSS tokens set color to 800ms and growth to 1100ms. Reduced motion removes growth and transitions.
-- `constants/branding.js` owns the chosen Flow mark, ivory/black icon palette, and metadata copy. `BrandMark` and `scripts/generate-brand-assets.mjs` share this source.
-- Run `node scripts/generate-brand-assets.mjs` to regenerate Next.js icons, public favicon variants, and social-preview assets. Icon cache keys use `flow-1`; social previews use `company-1`.
+- `constants/branding.js` owns the chosen Flow mark, ivory/black icon palette, homepage copy, and separate search metadata. `BrandMark` and `scripts/generate-brand-assets.mjs` share this source.
+- Run `node scripts/generate-brand-assets.mjs` to regenerate Next.js icons, public favicon variants, and social-preview assets. Icon cache keys use `flow-1`; social previews use `company-2`.
 - Motion uses explicit timing and easing, never springs. Content remains available before hydration; `useMotionEnabled` preserves matching server/client initial markup.
 
 ## Routing and operations

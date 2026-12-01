@@ -4,8 +4,8 @@
 import { SITE_URL } from "@/constants/branding";
 import { getInternalStudioRoutes } from "@/lib/studioSeo";
 
-const CATALOG_UPDATED = new Date("2026-11-30");
-const COMPANY_UPDATED = new Date("2026-11-30");
+const CATALOG_UPDATED = new Date("2026-12-01");
+const COMPANY_UPDATED = new Date("2026-12-01");
 const VIAL_UPDATED = new Date("2026-06-15");
 const VIAL_FAQ_UPDATED = new Date("2026-06-12");
 

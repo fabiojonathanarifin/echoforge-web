@@ -3,7 +3,7 @@
 EchoForge is a software company founded by Fabio Jonathan Arifin. Its website presents its products, introduces the founder, and directs visitors to product websites, support, and legal policies. EchoForge remains the public brand and domain. Pelagos Hill LLC operates EchoForge.
 
 ## Public experience
-- The homepage uses near-black surfaces, warm ivory typography, the Flow mark, and fine flowing lines. It leads with "Software for work and life" and links to the featured products.
+- The homepage uses near-black surfaces, warm ivory typography, the Flow mark, and fine flowing lines. It leads with "We make software worth keeping", names the company's main products, and links to the featured products.
 - The product gallery leads with Oaktally, Airlophone, ReadersGuild, and Protos, in that order, using their actual screenshots and recordings. Oarsworn follows with a wide coastal gameplay image. Lumen and Township get matching animated features with an audit software title treatment in Lumen’s brand colors and Township's official day and dusk artwork.
 - Open source appears below featured products. `/open-source` explains each public project and links to its GitHub repository.
 - The homepage presents featured products. `/apps` has the full collection, with the remaining products in a compact directory and Kume last.

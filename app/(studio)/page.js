@@ -3,7 +3,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { EchoLines, SelectedProducts } from "@/components/studio/BrandElements";
 import { BrandHero, BrandReveal } from "@/components/studio/BrandMotion";
 import JsonLd from "@/components/studio/JsonLd";
-import { BRAND_DESCRIPTION } from "@/constants/branding";
+import { BRAND_HEADLINE, BRAND_INTRODUCTION } from "@/constants/branding";
 import { OPEN_SOURCE_REPOSITORIES } from "@/lib/openSource";
 import { buildProductListGraph } from "@/lib/studioSeo";
 
@@ -15,8 +15,8 @@ export default function Home() {
     <BrandHero lines={<EchoLines />}>
       <div className="echo-hero-bottom echo-wrap">
         <div>
-          <h1>{BRAND_DESCRIPTION}</h1>
-          <p>Manage your money, call across borders, read with friends, or run your business.</p>
+          <h1>{BRAND_HEADLINE}</h1>
+          <p>{BRAND_INTRODUCTION}</p>
         </div>
         <a className="echo-text-link" href="#selected">Explore products <ArrowDown size={17} aria-hidden="true" /></a>
       </div>

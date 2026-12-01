@@ -13,9 +13,11 @@ export const BRAND_COLORS = {
 
 export const BRAND_NAME = "EchoForge";
 export const LEGAL_OPERATOR = "Pelagos Hill LLC";
-export const BRAND_DESCRIPTION = "Software for work and life";
+export const BRAND_DESCRIPTION = "Software company";
+export const BRAND_HEADLINE = "We make software worth keeping";
+export const BRAND_INTRODUCTION = "EchoForge is the company behind Oaktally, Airlophone, ReadersGuild, Protos, and Township.";
 
-export const BRAND_META_DESCRIPTION = "EchoForge builds software for work and life, including Oaktally, Airlophone, ReadersGuild, Protos, and Township.";
+export const BRAND_META_DESCRIPTION = "EchoForge is the software company behind Oaktally, Airlophone, ReadersGuild, Protos, and Township.";
 
 export const SITE_URL = "https://echoforge.to";
 export const SUPPORT_EMAIL = "support@echoforge.to";
