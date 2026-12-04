@@ -18,9 +18,7 @@ html:has(.echo-studio) body { background-color: var(--background); transition: n
   --echo-art-air: #171b21;
   --echo-art-read: #231e1b;
   --echo-art-protos: #1f2120;
-  --echo-lumen-mint: #9ed8b9;
-  --echo-lumen-light: #f3efe2;
-  --echo-lumen-shadow: #103d3d;
+  --echo-lumen-preview-width: min(88%, 680px);
   --echo-showcase-duration: 420ms;
   --echo-radius: 12px;
   --echo-body: clamp(.94rem, 1.1vw, 1.05rem);
@@ -99,7 +97,7 @@ html:has(.echo-studio) body { background-color: var(--background); transition: n
 .echo-product-airlophone { --echo-art-oak: var(--echo-art-air); }
 .echo-product-readers { --echo-art-oak: var(--echo-art-read); }
 .echo-product-protos { --echo-art-oak: var(--echo-art-protos); }
-.echo-product-oarsworn { grid-column: 1 / -1; }
+.echo-product-oarsworn, .echo-home-selected :is(.echo-product-township, .echo-product-lumen) { grid-column: 1 / -1; }
 .echo-product-art.echo-cover-art { height: auto; aspect-ratio: 5 / 2; background: var(--echo-surface); isolation: isolate; }
 .echo-cover-art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
 .echo-cover-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--echo-bg), transparent 55%); opacity: .85; pointer-events: none; }
@@ -109,7 +107,6 @@ html:has(.echo-studio) body { background-color: var(--background); transition: n
 .echo-showcase-backdrop > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 78% 54%; }
 .echo-showcase-alternate { opacity: 0; transition: opacity var(--echo-showcase-duration) var(--echo-ease); }
 .echo-showcase-art:focus-within .echo-showcase-alternate { opacity: 1; }
-.echo-product-lumen .echo-showcase-art { background: var(--echo-lumen-shadow); }
 .echo-showcase-title {
   position: absolute;
   inset: 0;
@@ -118,18 +115,6 @@ html:has(.echo-studio) body { background-color: var(--background); transition: n
   overflow: hidden;
   pointer-events: none;
 }
-.echo-product-lumen .echo-showcase-title {
-  background: radial-gradient(ellipse at 50% 56%, color-mix(in srgb, var(--echo-lumen-mint) 30%, var(--echo-lumen-shadow)), var(--echo-lumen-shadow) 48%, var(--echo-bg) 90%);
-}
-.echo-product-lumen .echo-showcase-title::before {
-  content: "";
-  position: absolute;
-  inset: -33% -40%;
-  background: repeating-radial-gradient(ellipse at center, transparent 0 22px, color-mix(in srgb, var(--echo-lumen-mint) 18%, transparent) 23px 24px, transparent 25px 42px);
-  mask-image: radial-gradient(ellipse at center, transparent 13%, var(--echo-bg) 35%, transparent 67%);
-  transform: rotate(-14deg);
-  transition: transform var(--echo-showcase-duration) var(--echo-ease);
-}
 .echo-product-township .echo-showcase-title { background: radial-gradient(ellipse at center, color-mix(in srgb, var(--echo-bg) 58%, transparent), transparent 67%); }
 .echo-product-township .echo-showcase-title span {
   font-size: clamp(2.6rem, 5.2vw, 5rem);
@@ -137,21 +122,9 @@ html:has(.echo-studio) body { background-color: var(--background); transition: n
   letter-spacing: -.055em;
   text-shadow: 0 1px 24px var(--echo-bg);
 }
-.echo-product-lumen .echo-showcase-title span {
-  position: relative;
-  padding-left: .16em;
-  color: var(--echo-lumen-light);
-  font-size: clamp(2rem, 5vw, 5.3rem);
-  font-weight: 400;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  text-shadow: 0 0 32px color-mix(in srgb, var(--echo-lumen-mint) 65%, transparent);
-}
-.echo-showcase-art:focus-within .echo-showcase-title::before { transform: rotate(-9deg) scale(1.08); }
-.echo-art-initial { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--echo-line); border-radius: 8px; color: var(--echo-lumen-light); }
+.echo-art-initial { display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--echo-line); border-radius: 8px; color: var(--echo-ivory); }
 @media (hover: hover) {
   .echo-showcase-art:hover .echo-showcase-alternate { opacity: 1; }
-  .echo-showcase-art:hover .echo-showcase-title::before { transform: rotate(-9deg) scale(1.08); }
 }
 .echo-art-caption { display: flex; align-items: center; gap: 12px; padding: 28px; font-size: .92rem; position: relative; z-index: 2; }
 .echo-art-caption img { border-radius: 8px; }
@@ -162,6 +135,8 @@ html:has(.echo-studio) body { background-color: var(--background); transition: n
 .echo-product-art:hover .echo-product-screen, .echo-product-art:focus-within .echo-product-screen { transform: translateY(-10px); }
 .echo-web-art .echo-screen-depth { width: 88%; left: 12%; top: 25%; }
 .echo-web-art .echo-product-screen { border-radius: 10px; }
+.echo-product-lumen .echo-web-art { height: auto; padding-block-end: var(--echo-space); background: var(--echo-surface); }
+.echo-product-lumen .echo-web-art .echo-screen-depth { position: relative; inset: auto; width: var(--echo-lumen-preview-width); margin-inline: auto; }
 .echo-paired-art .echo-screen-depth { left: 17%; }
 .echo-secondary-screen { position: absolute; width: 43%; left: 52%; top: 155px; border: 4px solid var(--echo-bg); border-radius: 24px; overflow: hidden; box-shadow: 0 20px 70px var(--echo-bg); }
 .echo-detail-screen { top: 205px; width: 45%; border-radius: 12px; }
@@ -228,7 +203,10 @@ html:has(.echo-studio) body { background-color: var(--background); transition: n
 .echo-legal h2 { font-size: 1.1rem; font-weight: 400; }
 .echo-legal > section > div { display: flex; gap: 40px; }
 .echo-legal a { display: inline-flex; align-items: center; gap: 16px; min-height: 44px; font-size: .85rem; color: var(--echo-muted); }
-@media (min-width: 1000px) { .echo-product:nth-child(even) { margin-top: 80px; } }
+@media (min-width: 1000px) {
+  .echo-selected:not(.echo-home-selected) .echo-product:nth-child(even),
+  .echo-home-selected .echo-product:nth-child(even of :not(.echo-product-township, .echo-product-oarsworn, .echo-product-lumen)) { margin-top: 80px; }
+}
 @media (max-width: 900px) {
   .echo-directory { column-gap: 30px; }
   .echo-directory-item { gap: 14px; }
@@ -280,6 +258,6 @@ html:has(.echo-studio) body { background-color: var(--background); transition: n
 }
 @media (prefers-reduced-motion: reduce) {
   .echo-studio *, .echo-studio *::before, .echo-studio *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  .echo-studio .echo-portrait-toggle, .echo-showcase-backdrop, .echo-showcase-title::before { transform: none !important; }
+  .echo-studio .echo-portrait-toggle, .echo-showcase-backdrop { transform: none !important; }
   .echo-product-art:hover .echo-product-screen, .echo-product-art:focus-within .echo-product-screen, .echo-text-link:hover svg, .echo-directory-item:hover > svg, .echo-directory-item:hover .echo-icon, .echo-studio a:active, .echo-studio button:active { transform: none; }
 }

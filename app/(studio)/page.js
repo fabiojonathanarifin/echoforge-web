@@ -26,7 +26,7 @@ export default function Home() {
         <h2>Featured products</h2>
         <Link className="echo-text-link" href="/apps">All products <ArrowUpRight size={17} aria-hidden="true" /></Link>
       </BrandReveal>
-      <SelectedProducts />
+      <SelectedProducts isHomepage />
     </section>
     <section id="open-source" aria-labelledby="open-source-heading" className="echo-section echo-wrap">
       <BrandReveal className="echo-section-heading">

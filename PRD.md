@@ -4,7 +4,7 @@ EchoForge is a software company founded by Fabio Jonathan Arifin. Its website pr
 
 ## Public experience
 - The homepage uses near-black surfaces, warm ivory typography, the Flow mark, and fine flowing lines. It leads with "We make software worth keeping", names the company's main products, and links to the featured products.
-- The product gallery leads with Oaktally, Airlophone, ReadersGuild, and Protos, in that order, using their actual screenshots and recordings. Oarsworn follows with a wide coastal gameplay image. Lumen and Township get matching animated features with an audit software title treatment in Lumen’s brand colors and Township's official day and dusk artwork.
+- Township leads the homepage product gallery with its official day and dusk artwork. Oaktally, Airlophone, ReadersGuild, and Protos follow with app screenshots and recordings. Oarsworn shows a wide coastal gameplay image, and Lumen shows a capture of its desktop audit review screen with sample data.
 - Open source appears below featured products. `/open-source` explains each public project and links to its GitHub repository.
 - The homepage presents featured products. `/apps` has the full collection, with the remaining products in a compact directory and Kume last.
 - `/about` introduces the company and founder with a short factual biography and the supplied dark portrait. Its caption reads "Fabio Jonathan, founder". The portrait starts in black and white, fades into color on hover, and its frame grows gently. Touch and keyboard users can toggle color.

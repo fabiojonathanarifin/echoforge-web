@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { products } from "@/lib/products";
-import { STUDIO_PRODUCTS, getProductSummary, isFeaturedProduct } from "@/lib/studioProducts";
+import { HOME_FEATURED_PRODUCTS, STUDIO_PRODUCTS, getProductSummary, isFeaturedProduct } from "@/lib/studioProducts";
 import { BrandReveal, ProductStage } from "./BrandMotion";
 
 export function EchoLines({ className = "", variant = "hero" }) {
@@ -42,8 +42,9 @@ export function ProductCollection({ compact = false }) {
   ))}</div>;
 }
 
-export function SelectedProducts() {
-  return <div className="echo-selected">{products.filter(isFeaturedProduct).map((product, index) => {
+export function SelectedProducts({ isHomepage = false }) {
+  const collection = isHomepage ? HOME_FEATURED_PRODUCTS : products.filter(isFeaturedProduct);
+  return <div className={isHomepage ? "echo-selected echo-home-selected" : "echo-selected"}>{collection.map((product, index) => {
     const detail = STUDIO_PRODUCTS[product.name];
     return <BrandReveal as="article" delay={(index % 2) * 0.1} className={`echo-product echo-product-${detail.tone}`} key={product.name}>
       <ProductStage name={product.name} media={detail.media}>
