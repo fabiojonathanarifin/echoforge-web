@@ -150,6 +150,10 @@ export default function RelicPrivacyPage() {
           models through OpenRouter.
         </P>
         <P>
+          Relic asks for your permission in the app before it sends anything to these providers. You can turn
+          AI processing off at any time in Settings, and Relic stops sending new captures until you allow it again.
+        </P>
+        <P>
           These providers process the content to return a result to us. We do not use your content to train AI
           models. Each provider handles data under its own terms, linked in the service providers section below.
         </P>
