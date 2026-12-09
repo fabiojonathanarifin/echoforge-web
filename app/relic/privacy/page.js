@@ -49,7 +49,6 @@ const PROCESSORS = [
   { name: "DeepSeek", role: "Fallback language model, reached through OpenRouter", href: "https://www.deepseek.com" },
   { name: "RevenueCat", role: "Subscription status", href: "https://www.revenuecat.com/privacy" },
   { name: "PostHog", role: "Product analytics", href: "https://posthog.com/privacy" },
-  { name: "Singular", role: "Ad attribution, only if you allow tracking", href: "https://www.singular.net/privacy-policy/" },
   { name: "Apple", role: "Sign in with Apple and App Store purchases", href: "https://www.apple.com/legal/privacy/" },
   { name: "Google", role: "Google sign-in and Google Play purchases", href: "https://policies.google.com/privacy" },
   { name: "Railway", role: "Hosting for this website and public Relic cards", href: "https://railway.com/legal/privacy" },
@@ -129,10 +128,10 @@ export default function RelicPrivacyPage() {
           the content of your notes.
         </P>
 
-        <H3>Attribution</H3>
+        <H3>No tracking</H3>
         <P>
-          Only if you allow tracking in the iOS App Tracking Transparency prompt, Singular measures which ad or
-          campaign brought you to Relic. If you decline, this measurement does not run.
+          Relic does not track you across other companies' apps or websites, does not use your advertising
+          identifier, and does not show ads.
         </P>
 
         <H3>Subscriptions</H3>
@@ -178,7 +177,6 @@ export default function RelicPrivacyPage() {
           <li>To publish your Relic card, if you turn it on.</li>
           <li>To manage your subscription and keep billing and tax records.</li>
           <li>To understand how Relic is used and fix bugs.</li>
-          <li>To measure ad campaigns, only if you allow tracking.</li>
           <li>To answer your support requests.</li>
         </List>
         <P>We do not sell your data or use your content to train AI models.</P>
@@ -246,8 +244,8 @@ export default function RelicPrivacyPage() {
             Cancel it in your Apple ID subscription settings.
           </li>
           <li>
-            <Strong>Permissions.</Strong> Turn off microphone, camera, contacts, calendar, notification or
-            tracking access at any time in your device settings.
+            <Strong>Permissions.</Strong> Turn off microphone, camera, contacts, calendar or notification
+            access at any time in your device settings.
           </li>
           <li>
             <Strong>Your card.</Strong> Turn your public Relic card off at any time in the app.
