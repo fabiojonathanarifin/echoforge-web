@@ -209,7 +209,7 @@ export default function RelicPrivacyPage() {
       <Section id="retention" title="How long we keep it">
         <List>
           <li>
-            <Strong>Audio.</Strong> Deleted from our servers once the note is processed and saved.
+            <Strong>Audio.</Strong> Deleted from our servers once the note is processed and saved, or when you discard it. A note waiting for your review keeps its audio until then, and deleting your account removes it.
           </li>
           <li>
             <Strong>Card photos.</Strong> Not kept after the text is extracted.
