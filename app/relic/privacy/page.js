@@ -145,7 +145,7 @@ export default function RelicPrivacyPage() {
       <Section id="ai" title="How AI processing works">
         <P>
           To turn a note into structured details and briefs, Relic sends the relevant content to AI providers:
-          audio to DeepInfra for transcription (Whisper), and transcripts, notes and contact details to language
+          audio to DeepInfra for transcription (Whisper), along with the names of your recent contacts so they are spelled correctly, and transcripts, notes and contact details to language
           models through OpenRouter (Google Gemini first, DeepSeek as a fallback). Card photos go to vision
           models through OpenRouter.
         </P>
