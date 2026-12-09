@@ -1,156 +1,468 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Newsreader } from "next/font/google";
 
 export const metadata = {
   title: "Privacy Policy | Relic",
-  description: "Privacy Policy for the Relic iOS app.",
+  description: "How Relic by EchoForge collects, uses and protects your information.",
+  alternates: { canonical: "https://echoforge.to/relic/privacy" },
 };
 
-const BG = "#0C0A09";
-const SURFACE = "#1C1917";
-const BORDER = "#292524";
-const AMBER = "#F59E0B";
-const TEXT_SECONDARY = "#A8A29E";
-const TEXT_TERTIARY = "#78716C";
+const newsreader = Newsreader({ subsets: ["latin"], weight: "400", display: "swap" });
+
+const INK = "#171717";
+const PAPER = "#FAF9F6";
+const LINE = "#DEDDD8";
+const SECONDARY = "#5C5C59";
+const TERTIARY = "#8A8985";
+const SERIF = newsreader.style.fontFamily;
+const SANS =
+  'ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "Helvetica Neue", Arial, sans-serif';
+const MONO = 'Menlo, ui-monospace, "SF Mono", Consolas, monospace';
+
+const EFFECTIVE_DATE = "December 10, 2026";
+const PRIVACY_EMAIL = "privacy@echoforge.to";
+const SUPPORT_EMAIL = "support@echoforge.to";
+
+const SECTIONS = [
+  { id: "summary", title: "The short version" },
+  { id: "collect", title: "What we collect" },
+  { id: "ai", title: "How AI processing works" },
+  { id: "device", title: "What stays on your device" },
+  { id: "use", title: "How we use information" },
+  { id: "processors", title: "Service providers" },
+  { id: "retention", title: "How long we keep it" },
+  { id: "controls", title: "Your controls" },
+  { id: "rights", title: "Your privacy rights" },
+  { id: "transfers", title: "International transfers" },
+  { id: "security", title: "Security" },
+  { id: "children", title: "Children" },
+  { id: "changes", title: "Changes to this policy" },
+  { id: "contact", title: "Contact" },
+];
+
+const PROCESSORS = [
+  { name: "Supabase", role: "Sign-in, database and file storage", href: "https://supabase.com/privacy" },
+  { name: "DeepInfra", role: "Speech-to-text transcription (Whisper)", href: "https://deepinfra.com/privacy" },
+  { name: "OpenRouter", role: "Routes AI requests to the language and vision models below", href: "https://openrouter.ai/privacy" },
+  { name: "Google (Gemini)", role: "Primary language and vision model, reached through OpenRouter", href: "https://policies.google.com/privacy" },
+  { name: "DeepSeek", role: "Fallback language model, reached through OpenRouter", href: "https://www.deepseek.com" },
+  { name: "RevenueCat", role: "Subscription status", href: "https://www.revenuecat.com/privacy" },
+  { name: "PostHog", role: "Product analytics", href: "https://posthog.com/privacy" },
+  { name: "Singular", role: "Ad attribution, only if you allow tracking", href: "https://www.singular.net/privacy-policy/" },
+  { name: "Apple", role: "Sign in with Apple and App Store purchases", href: "https://www.apple.com/legal/privacy/" },
+  { name: "Google", role: "Google sign-in and Google Play purchases", href: "https://policies.google.com/privacy" },
+  { name: "Railway", role: "Hosting for this website and public Relic cards", href: "https://railway.com/legal/privacy" },
+];
 
 export default function RelicPrivacyPage() {
   return (
-    <div className="min-h-screen text-[#FAFAF9] font-sans" style={{ backgroundColor: BG }}>
-      {/* Header */}
-      <header className="border-b py-6" style={{ backgroundColor: SURFACE, borderColor: BORDER }}>
-        <div className="max-w-3xl mx-auto px-6 flex items-center justify-between">
-          <Link href="/relic" className="flex items-center gap-2 font-bold text-lg text-white hover:opacity-80 transition-opacity">
-            <Image
-              src="/asset/relic/icon-trasnparent-bg.png"
-              alt="Relic"
-              width={32}
-              height={32}
-              className="rounded-lg"
-            />
-            Relic
+    <LegalShell title="Privacy Policy" current="privacy">
+      <Section id="summary" title="The short version">
+        <P>
+          EchoForge (&quot;we&quot;, &quot;us&quot;) makes Relic, an app that turns the notes you take after
+          meeting people into briefs before you see them again. This policy explains what we collect, why, who
+          helps us process it, and the choices you have.
+        </P>
+        <List>
+          <li>We do not sell your data.</li>
+          <li>We do not use your content to train AI models.</li>
+          <li>Audio is deleted from our servers once your note is processed and saved.</li>
+          <li>Your calendar never leaves your device.</li>
+          <li>You can export every contact, or delete your account and its data, from Settings.</li>
+        </List>
+      </Section>
+
+      <Section id="collect" title="What we collect">
+        <H3>Your account</H3>
+        <P>
+          Your name and email address, from Sign in with Apple, Google sign-in, or email and password. If you
+          use email and password, our sign-in provider stores your password in hashed form. If you use Sign in
+          with Apple, we store a refresh token from Apple solely so we can revoke Relic&apos;s access to your
+          Apple ID when you delete your account.
+        </P>
+
+        <H3>Voice notes</H3>
+        <P>
+          When you record a note, the audio is uploaded to our backend for transcription. The transcript and the
+          details pulled from it (names, roles, commitments, personal details) are stored with the contact. The
+          audio itself is deleted from our servers once the note is processed and saved.
+        </P>
+
+        <H3>Typed notes, pasted text and imported voice memos</H3>
+        <P>
+          Notes you type or paste into Relic, and recordings you choose to import from Voice Memos, are processed
+          the same way as voice notes.
+        </P>
+
+        <H3>Business card photos</H3>
+        <P>
+          When you scan a business card, the photo is sent to a vision model to read the name, company, role
+          and contact details. The photo is not kept after the text is extracted.
+        </P>
+
+        <H3>Contacts from your phone</H3>
+        <P>
+          If you grant access, you can pick people from your phone&apos;s address book to add to Relic. Only the
+          contacts you choose are copied into Relic. We do not upload or read the rest of your address book.
+        </P>
+
+        <H3>The people you meet</H3>
+        <P>
+          Relic stores information about the people you record: names, roles, companies, the commitments made on
+          both sides, and the personal details you choose to note. You are responsible for having the right to
+          record this information. We process it only to provide the service to you, and we never contact these
+          people or use their information for any other purpose.
+        </P>
+
+        <H3>Your Relic card</H3>
+        <P>
+          The handle, name, title, company, links and tagline you enter for your own card. If you turn your card
+          on, it is public at echoforge.to/r/&lt;handle&gt; and anyone with the link can see it. You can turn it
+          off at any time.
+        </P>
+
+        <H3>Analytics</H3>
+        <P>
+          We use PostHog to record product events such as screens viewed and features used. These events are
+          linked to your account ID so we can understand how Relic is used and fix problems. They do not include
+          the content of your notes.
+        </P>
+
+        <H3>Attribution</H3>
+        <P>
+          Only if you allow tracking in the iOS App Tracking Transparency prompt, Singular measures which ad or
+          campaign brought you to Relic. If you decline, this measurement does not run.
+        </P>
+
+        <H3>Subscriptions</H3>
+        <P>
+          Purchases are handled by Apple (App Store) or Google Play. RevenueCat tells us whether your
+          subscription is active. We never see your card details. We keep records of purchase events for billing
+          and tax purposes.
+        </P>
+      </Section>
+
+      <Section id="ai" title="How AI processing works">
+        <P>
+          To turn a note into structured details and briefs, Relic sends the relevant content to AI providers:
+          audio to DeepInfra for transcription (Whisper), and transcripts, notes and contact details to language
+          models through OpenRouter (Google Gemini first, DeepSeek as a fallback). Card photos go to vision
+          models through OpenRouter.
+        </P>
+        <P>
+          These providers process the content to return a result to us. We do not use your content to train AI
+          models. Each provider handles data under its own terms, linked in the service providers section below.
+        </P>
+      </Section>
+
+      <Section id="device" title="What stays on your device">
+        <List>
+          <li>
+            <Strong>Calendar.</Strong> If you grant access, Relic reads event titles and times on your device to
+            show briefs before meetings. Calendar data never leaves your device.
+          </li>
+          <li>
+            <Strong>Reminders.</Strong> Reminders are local notifications scheduled on your device. We do not use
+            push notification tokens.
+          </li>
+          <li>
+            <Strong>Camera and microphone.</Strong> Used only when you start a card scan or a voice note.
+          </li>
+        </List>
+      </Section>
+
+      <Section id="use" title="How we use information">
+        <List>
+          <li>To provide Relic: transcribe notes, extract details, build briefs, and keep your contacts in sync.</li>
+          <li>To publish your Relic card, if you turn it on.</li>
+          <li>To manage your subscription and keep billing and tax records.</li>
+          <li>To understand how Relic is used and fix bugs.</li>
+          <li>To measure ad campaigns, only if you allow tracking.</li>
+          <li>To answer your support requests.</li>
+        </List>
+        <P>We do not sell your data or use your content to train AI models.</P>
+      </Section>
+
+      <Section id="processors" title="Service providers">
+        <P>We use these providers to run Relic. Each handles data under its own privacy policy.</P>
+        <dl className="mt-2 border-t" style={{ borderColor: LINE }}>
+          {PROCESSORS.map((p) => (
+            <div
+              key={`${p.name}-${p.role}`}
+              className="grid sm:grid-cols-[180px_1fr] gap-x-6 gap-y-1 py-4 border-b"
+              style={{ borderColor: LINE }}
+            >
+              <dt className="text-[15px] font-semibold" style={{ fontFamily: SANS, color: INK }}>
+                <A href={p.href}>{p.name}</A>
+              </dt>
+              <dd className="text-[15px] leading-relaxed" style={{ fontFamily: SANS, color: SECONDARY }}>
+                {p.role}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      <Section id="retention" title="How long we keep it">
+        <List>
+          <li>
+            <Strong>Audio.</Strong> Deleted from our servers once the note is processed and saved.
+          </li>
+          <li>
+            <Strong>Card photos.</Strong> Not kept after the text is extracted.
+          </li>
+          <li>
+            <Strong>Contacts, transcripts, notes and briefs.</Strong> Kept with the contact until you delete that
+            contact or your account.
+          </li>
+          <li>
+            <Strong>Analytics events.</Strong> Kept for up to 12 months.
+          </li>
+          <li>
+            <Strong>Purchase records.</Strong> Kept as long as needed for billing and tax obligations.
+          </li>
+        </List>
+      </Section>
+
+      <Section id="controls" title="Your controls">
+        <List>
+          <li>
+            <Strong>View and edit.</Strong> Everything Relic knows about a contact is visible and editable in the
+            app.
+          </li>
+          <li>
+            <Strong>Export.</Strong> Export all your contacts as vCard or CSV in Settings, on any plan.
+          </li>
+          <li>
+            <Strong>Delete your account.</Strong> Go to Settings, then Delete account. This immediately deletes
+            your account, contacts, notes, recordings and briefs from our servers and revokes Sign in with Apple.
+            Purchase records we must keep for billing and tax, and analytics events (until they expire after up
+            to 12 months), are not part of this deletion. You can also email {PRIVACY_EMAIL} and we will delete
+            your data for you.
+          </li>
+          <li>
+            <Strong>Your subscription.</Strong> Deleting your account does not cancel an App Store subscription.
+            Cancel it in your Apple ID subscription settings.
+          </li>
+          <li>
+            <Strong>Permissions.</Strong> Turn off microphone, camera, contacts, calendar, notification or
+            tracking access at any time in your device settings.
+          </li>
+          <li>
+            <Strong>Your card.</Strong> Turn your public Relic card off at any time in the app.
+          </li>
+        </List>
+      </Section>
+
+      <Section id="rights" title="Your privacy rights">
+        <P>
+          Depending on where you live, you may have the right to access, correct, delete or export your personal
+          information, to restrict or object to how we process it, and to withdraw consent. If you are in the
+          European Economic Area, the United Kingdom or Switzerland, these rights come from the GDPR and similar
+          laws, and you can complain to your local data protection authority. If you are a California resident,
+          the CCPA gives you the right to know what we collect, to delete it, to correct it, and to opt out of
+          its sale or sharing. We do not sell personal information, and we will not treat you differently for
+          using these rights.
+        </P>
+        <P>
+          To use any of these rights, email <A href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</A>. We may need
+          to confirm your identity before acting on a request.
+        </P>
+      </Section>
+
+      <Section id="transfers" title="International transfers">
+        <P>
+          Your information is processed in the United States and in other countries where our service providers
+          operate. These countries may have different data protection laws from yours. Where the law requires
+          safeguards for these transfers, we put them in place.
+        </P>
+      </Section>
+
+      <Section id="security" title="Security">
+        <P>
+          Your data is tied to your account, and database access rules keep each account&apos;s data separate.
+          Data travels over encrypted connections. No system is perfectly secure, so we cannot guarantee
+          absolute security, but we work to protect your information and will notify you as the law requires if
+          a breach affects it.
+        </P>
+      </Section>
+
+      <Section id="children" title="Children">
+        <P>
+          Relic is not for children under 13, and children under 13 may not use it. We do not knowingly collect
+          personal information from anyone under 13. If we learn that we have, we will delete it.
+        </P>
+      </Section>
+
+      <Section id="changes" title="Changes to this policy">
+        <P>
+          We may update this policy. When we make material changes, we will update the effective date and tell
+          you in the app or by email before the changes take effect.
+        </P>
+      </Section>
+
+      <Section id="contact" title="Contact">
+        <P>
+          EchoForge operates Relic. For privacy questions or requests, email{" "}
+          <A href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</A>. For help with the app, email{" "}
+          <A href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</A>.
+        </P>
+      </Section>
+    </LegalShell>
+  );
+}
+
+function LegalShell({ title, current, children }) {
+  return (
+    <div
+      className="min-h-screen selection:bg-[#171717] selection:text-[#FAF9F6]"
+      style={{ backgroundColor: PAPER, color: INK, fontFamily: SANS }}
+    >
+      <header className="border-b" style={{ borderColor: LINE }}>
+        <div className="max-w-3xl mx-auto px-6 h-16 flex items-center justify-between">
+          <Link href="/relic" className="inline-flex items-center gap-2 transition-opacity duration-150 hover:opacity-70">
+            <Image src="/asset/relic/relic-mark.svg" alt="" width={26} height={26} unoptimized priority />
+            <span className="text-lg font-semibold tracking-tight">relic</span>
           </Link>
-          <span className="text-sm" style={{ color: TEXT_SECONDARY }}>Privacy Policy</span>
+          <nav className="flex items-center gap-6 text-sm" style={{ color: SECONDARY }}>
+            <Link
+              href="/relic/privacy"
+              aria-current={current === "privacy" ? "page" : undefined}
+              className="transition-colors duration-150 hover:text-[#171717]"
+              style={current === "privacy" ? { color: INK } : undefined}
+            >
+              Privacy
+            </Link>
+            <Link
+              href="/relic/terms"
+              aria-current={current === "terms" ? "page" : undefined}
+              className="transition-colors duration-150 hover:text-[#171717]"
+              style={current === "terms" ? { color: INK } : undefined}
+            >
+              Terms
+            </Link>
+          </nav>
         </div>
       </header>
 
-      <main className="max-w-3xl mx-auto px-6 py-16 space-y-12">
-        <div>
-          <h1 className="text-4xl font-bold text-white mb-2">Privacy Policy</h1>
-          <p style={{ color: TEXT_SECONDARY }}>Effective date: March 1, 2026</p>
-        </div>
-
-        <p className="leading-relaxed" style={{ color: TEXT_SECONDARY }}>
-          EchoForge (&quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) built Relic as an iOS application. This policy explains
-          what information we collect, how we use it, and the choices you have. By using Relic, you agree to
-          this policy.
+      <main className="max-w-3xl mx-auto px-6 pt-16 pb-24 md:pt-24">
+        <p className="text-xs tracking-[0.16em] uppercase mb-5" style={{ color: TERTIARY, fontFamily: MONO }}>
+          Relic by EchoForge
+        </p>
+        <h1 className="text-5xl md:text-6xl tracking-[-0.02em] mb-4" style={{ fontFamily: SERIF, fontWeight: 400 }}>
+          {title}
+        </h1>
+        <p className="text-sm" style={{ color: TERTIARY, fontFamily: MONO }}>
+          Effective {EFFECTIVE_DATE}
         </p>
 
-        <Section title="1. Information We Collect">
-          <ul className="space-y-3 list-disc list-inside leading-relaxed" style={{ color: TEXT_SECONDARY }}>
-            <li><strong className="text-white">Account information</strong>: your name and email address, provided when you sign in with Apple or Google.</li>
-            <li><strong className="text-white">Voice recordings</strong>: audio files you record within the app. We request microphone access solely to let you record post-meeting voice notes describing people you&apos;ve met. Recordings are uploaded for transcription and deleted from our servers after processing is complete.</li>
-            <li><strong className="text-white">Contact and relationship data</strong>: names, roles, notes, and details you add or that are extracted from your voice recordings.</li>
-            <li><strong className="text-white">Usage analytics</strong>: anonymized event data (screens viewed, features used) collected via PostHog to help us improve the app.</li>
-            <li><strong className="text-white">Subscription status</strong>: managed by RevenueCat to determine your plan and entitlements.</li>
-            <li><strong className="text-white">Push notification token</strong>: used solely to deliver pre-meeting briefings and reminders to your device.</li>
-          </ul>
-        </Section>
-
-        <Section title="2. How We Use Your Information">
-          <ul className="space-y-3 list-disc list-inside leading-relaxed" style={{ color: TEXT_SECONDARY }}>
-            <li>Provide and operate the Relic service, including AI extraction and pre-meeting briefings.</li>
-            <li>Send you push notifications for reminders and briefings you have requested.</li>
-            <li>Process payments and manage your subscription.</li>
-            <li>Analyze aggregate usage to improve features and fix bugs.</li>
-            <li>Respond to support requests.</li>
-          </ul>
-          <p className="mt-4 leading-relaxed" style={{ color: TEXT_SECONDARY }}>
-            We do not sell your data. We do not use your contact or voice data to train AI models.
+        <nav aria-label="On this page" className="mt-12 mb-16 border-t pt-6" style={{ borderColor: LINE }}>
+          <p className="text-xs tracking-[0.16em] uppercase mb-4" style={{ color: TERTIARY, fontFamily: MONO }}>
+            On this page
           </p>
-        </Section>
+          <ol className="grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[15px]">
+            {SECTIONS.map((s, i) => (
+              <li key={s.id} className="flex gap-3">
+                <span style={{ color: TERTIARY, fontFamily: MONO }} className="text-xs pt-1 w-5">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <a
+                  href={`#${s.id}`}
+                  className="transition-colors duration-150 hover:text-[#171717]"
+                  style={{ color: SECONDARY }}
+                >
+                  {s.title}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
 
-        <Section title="3. Third-Party Services">
-          <p className="mb-4 leading-relaxed" style={{ color: TEXT_SECONDARY }}>
-            Relic uses the following third-party services. Each has its own privacy policy:
-          </p>
-          <ul className="space-y-3 list-disc list-inside leading-relaxed" style={{ color: TEXT_SECONDARY }}>
-            <li><strong className="text-white">Supabase</strong>: authentication, database, and file storage. <a href="https://supabase.com/privacy" className="underline hover:text-white transition-colors" style={{ color: AMBER }}>supabase.com/privacy</a></li>
-            <li><strong className="text-white">RevenueCat</strong>: subscription management and payment processing. <a href="https://www.revenuecat.com/privacy" className="underline hover:text-white transition-colors" style={{ color: AMBER }}>revenuecat.com/privacy</a></li>
-            <li><strong className="text-white">PostHog</strong>: product analytics. <a href="https://posthog.com/privacy" className="underline hover:text-white transition-colors" style={{ color: AMBER }}>posthog.com/privacy</a></li>
-            <li><strong className="text-white">DeepInfra (Whisper)</strong>: voice transcription. Audio is processed and not retained.</li>
-            <li><strong className="text-white">OpenRouter</strong>: routes AI requests to the language models below for extraction and briefings. <a href="https://openrouter.ai/privacy" className="underline hover:text-white transition-colors" style={{ color: AMBER }}>openrouter.ai/privacy</a></li>
-            <li><strong className="text-white">Google Gemini</strong>: AI extraction and briefing generation, accessed via OpenRouter.</li>
-            <li><strong className="text-white">DeepSeek</strong>: fallback AI model for extraction and briefings, accessed via OpenRouter.</li>
-          </ul>
-        </Section>
-
-        <Section title="4. Data Retention">
-          <ul className="space-y-3 list-disc list-inside leading-relaxed" style={{ color: TEXT_SECONDARY }}>
-            <li><strong className="text-white">Voice recordings</strong>: deleted from our servers after processing is complete.</li>
-            <li><strong className="text-white">Contact and relationship data</strong>: retained until you delete your account.</li>
-            <li><strong className="text-white">Analytics events</strong>: retained for up to 12 months.</li>
-          </ul>
-        </Section>
-
-        <Section title="5. Your Rights and Choices">
-          <ul className="space-y-3 list-disc list-inside leading-relaxed" style={{ color: TEXT_SECONDARY }}>
-            <li><strong className="text-white">Access and correction</strong>: you can view and edit your contact data within the app at any time.</li>
-            <li><strong className="text-white">Account deletion</strong>: go to Settings → Delete Account. This permanently removes all your data from our servers.</li>
-            <li><strong className="text-white">Push notifications</strong>: disable at any time in your device&apos;s iOS Settings.</li>
-            <li><strong className="text-white">Data portability</strong>: contact us to request a copy of your data.</li>
-          </ul>
-          <p className="mt-4 leading-relaxed" style={{ color: TEXT_SECONDARY }}>
-            If you are located in the European Economic Area (EEA), you may have additional rights under the General Data
-            Protection Regulation (GDPR), including the right to access, rectify, erase, restrict processing, and object
-            to processing of your personal data. If you are a California resident, the California Consumer Privacy Act
-            (CCPA) grants you the right to know what personal information we collect, request its deletion, and opt out of
-            its sale (we do not sell your data). To exercise any of these rights, contact us at{" "}
-            <a href="mailto:privacy@echoforge.to" className="underline hover:text-white transition-colors" style={{ color: AMBER }}>
-              privacy@echoforge.to
-            </a>.
-          </p>
-        </Section>
-
-        <Section title="6. Children">
-          <p className="leading-relaxed" style={{ color: TEXT_SECONDARY }}>
-            Relic is not directed at children under 13. We do not knowingly collect personal information from anyone
-            under 13. If we learn that we have, we will delete that information immediately.
-          </p>
-        </Section>
-
-        <Section title="7. Changes to This Policy">
-          <p className="leading-relaxed" style={{ color: TEXT_SECONDARY }}>
-            We may update this policy from time to time. We will notify you of material changes via email or an
-            in-app notice. Continued use of Relic after changes constitutes acceptance.
-          </p>
-        </Section>
-
-        <Section title="8. Contact Us">
-          <p className="leading-relaxed" style={{ color: TEXT_SECONDARY }}>
-            Questions about this policy? Email us at{" "}
-            <a href="mailto:privacy@echoforge.to" className="underline hover:text-white transition-colors" style={{ color: AMBER }}>
-              privacy@echoforge.to
-            </a>
-          </p>
-        </Section>
+        <div className="space-y-16">{children}</div>
       </main>
 
-      <footer className="border-t py-10 text-center" style={{ borderColor: BORDER }}>
-        <div className="flex justify-center gap-6 text-sm mb-4" style={{ color: TEXT_SECONDARY }}>
-          <Link href="/relic" className="hover:text-white transition-colors">← Back to Relic</Link>
-          <Link href="/relic/terms" className="hover:text-white transition-colors">Terms of Service</Link>
+      <footer className="border-t" style={{ borderColor: LINE }}>
+        <div className="max-w-3xl mx-auto px-6 py-10 flex flex-col sm:flex-row gap-4 sm:items-center justify-between text-sm" style={{ color: SECONDARY }}>
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link href="/relic" className="transition-colors duration-150 hover:text-[#171717]">
+              Relic
+            </Link>
+            <Link href="/relic/privacy" className="transition-colors duration-150 hover:text-[#171717]">
+              Privacy
+            </Link>
+            <Link href="/relic/terms" className="transition-colors duration-150 hover:text-[#171717]">
+              Terms
+            </Link>
+            <a href={`mailto:${SUPPORT_EMAIL}`} className="transition-colors duration-150 hover:text-[#171717]">
+              {SUPPORT_EMAIL}
+            </a>
+          </div>
+          <p className="text-xs" style={{ color: TERTIARY, fontFamily: MONO }}>
+            © {new Date().getFullYear()} EchoForge
+          </p>
         </div>
-        <p className="text-xs" style={{ color: TEXT_TERTIARY }}>© {new Date().getFullYear()} EchoForge. All rights reserved.</p>
       </footer>
     </div>
   );
 }
 
-function Section({ title, children }) {
+function Section({ id, title, children }) {
   return (
-    <section className="space-y-4">
-      <h2 className="text-xl font-bold text-white">{title}</h2>
-      {children}
+    <section id={id} className="scroll-mt-8">
+      <h2 className="text-3xl tracking-[-0.01em] mb-5" style={{ fontFamily: SERIF, fontWeight: 400 }}>
+        {title}
+      </h2>
+      <div className="space-y-4">{children}</div>
     </section>
+  );
+}
+
+function H3({ children }) {
+  return (
+    <h3 className="text-base font-semibold pt-3" style={{ color: INK }}>
+      {children}
+    </h3>
+  );
+}
+
+function P({ children }) {
+  return (
+    <p className="text-[18px] leading-[1.6]" style={{ fontFamily: SERIF, color: INK }}>
+      {children}
+    </p>
+  );
+}
+
+function List({ children }) {
+  return (
+    <ul
+      className="space-y-3 pl-5 list-disc marker:text-[#8A8985] text-[18px] leading-[1.6]"
+      style={{ fontFamily: SERIF, color: INK }}
+    >
+      {children}
+    </ul>
+  );
+}
+
+function Strong({ children }) {
+  return (
+    <span className="font-semibold text-[16px]" style={{ fontFamily: SANS }}>
+      {children}
+    </span>
+  );
+}
+
+function A({ href, children }) {
+  const isExternal = href.startsWith("http");
+  return (
+    <a
+      href={href}
+      {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className="underline underline-offset-4 decoration-[#DEDDD8] transition-colors duration-150 hover:decoration-[#171717]"
+      style={{ color: INK }}
+    >
+      {children}
+    </a>
   );
 }
