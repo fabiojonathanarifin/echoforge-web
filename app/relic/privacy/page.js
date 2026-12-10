@@ -49,6 +49,7 @@ const PROCESSORS = [
   { name: "DeepSeek", role: "Fallback language model, reached through OpenRouter", href: "https://www.deepseek.com" },
   { name: "RevenueCat", role: "Subscription status", href: "https://www.revenuecat.com/privacy" },
   { name: "PostHog", role: "Product analytics", href: "https://posthog.com/privacy" },
+  { name: "Sentry", role: "Crash and error reports", href: "https://sentry.io/privacy/" },
   { name: "Apple", role: "Sign in with Apple and App Store purchases", href: "https://www.apple.com/legal/privacy/" },
   { name: "Google", role: "Google sign-in and Google Play purchases", href: "https://policies.google.com/privacy" },
   { name: "Railway", role: "Hosting for this website and public Relic cards", href: "https://railway.com/legal/privacy" },
@@ -126,6 +127,12 @@ export default function RelicPrivacyPage() {
           We use PostHog to record product events such as screens viewed and features used. These events are
           linked to your account ID so we can understand how Relic is used and fix problems. They do not include
           the content of your notes.
+        </P>
+
+        <H3>Crash reports</H3>
+        <P>
+          When the app crashes or hits an error, Sentry receives the error, technical details about your device
+          and app version, and your account ID. We do not send your name, email, notes or audio with it.
         </P>
 
         <H3>No tracking</H3>
