@@ -101,12 +101,6 @@ export default function RelicPrivacyPage() {
           and contact details. The photo is not kept after the text is extracted.
         </P>
 
-        <H3>Contacts from your phone</H3>
-        <P>
-          If you grant access, you can pick people from your phone&apos;s address book to add to Relic. Only the
-          contacts you choose are copied into Relic. We do not upload or read the rest of your address book.
-        </P>
-
         <H3>The people you meet</H3>
         <P>
           Relic stores information about the people you record: names, roles, companies, the commitments made on
