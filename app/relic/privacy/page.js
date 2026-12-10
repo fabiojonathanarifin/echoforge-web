@@ -249,7 +249,7 @@ export default function RelicPrivacyPage() {
             Cancel it in your Apple ID subscription settings.
           </li>
           <li>
-            <Strong>Permissions.</Strong> Turn off microphone, camera, contacts, calendar or notification
+            <Strong>Permissions.</Strong> Turn off microphone, camera, calendar or notification
             access at any time in your device settings.
           </li>
           <li>
