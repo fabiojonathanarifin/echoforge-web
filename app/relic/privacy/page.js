@@ -231,8 +231,8 @@ export default function RelicPrivacyPage() {
       <Section id="controls" title="Your controls">
         <List>
           <li>
-            <Strong>View and edit.</Strong> Everything Relic knows about a contact is visible and editable in the
-            app.
+            <Strong>View and edit.</Strong> You can view your contacts, edit their main details and notes, and
+            delete them.
           </li>
           <li>
             <Strong>Export.</Strong> Export all your contacts as vCard or CSV in Settings, on any plan.
