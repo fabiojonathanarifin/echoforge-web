@@ -14,7 +14,7 @@
 - `lib/studioFounder.js` owns factual founder text and the supplied dark portrait, hosted in R2 at `media.oaktally.app/echoforge/2026-11-05/`. `FounderPortrait` uses a consistent 4:5 crop and `STUDIO_FOUNDER.name` for the public caption. Full legal-name data remains separate.
 - `lib/studioLegal.js` owns existing policy destinations. Legal policy contents are unchanged.
 - EchoForge is the public brand operated by Pelagos Hill LLC. Lumen links to its operator disclosure on /legal. Township links to its public website. Township's feature uses the product's published day and dusk artwork. Do not infer a current city from legacy bios.
-- Almanack is hidden from catalog and legal navigation; existing redirects remain in `next.config.mjs`.
+- Almanack uses a compact catalog entry linking to `usealmanack.com`. Legacy product and policy redirects live in `next.config.mjs`.
 
 ## Motion and branding
 - `BrandMotion` owns tween-based hero pointer/scroll depth, viewport/background-aware line movement, staggered reveals, and layered product captures. Hero artwork has extra vertical coverage so parallax cannot expose an edge above the divider.

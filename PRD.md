@@ -11,7 +11,7 @@ EchoForge is a software company founded by Fabio Jonathan Arifin. Its website pr
 - Flowing lines recur as an animated hero, a wide fading About motif, and a subtle footer signature. Product showcases stay clear.
 - `/legal` organizes existing privacy and terms links by product. The legal directory lists the company operator and includes product-specific operator details for Lumen and Township.
 - Contact and Get in touch open email addressed to support@echoforge.to.
-- Almanack stays hidden from the catalog and legal navigation. Existing redirects to its independent website remain active.
+- Almanack appears under More products and links to its standalone site at `usealmanack.com`, which also hosts its legal policies.
 
 ## Motion and accessibility
 - Hero lines react to the pointer and scroll. Product captures move at different depths, with staggered entrances and hover/press feedback.
