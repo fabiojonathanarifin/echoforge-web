@@ -7,14 +7,14 @@
 - Individual product pages, legal policies, admin tools, and APIs remain outside the studio route group. Supabase remains the data/auth layer.
 
 ## Portfolio and content
-- `lib/products.js` owns catalog order and destinations: Oaktally, Airlophone, ReadersGuild, and Protos lead, followed by the Oarsworn showcase and featured Lumen and Township. Kume is last.
+- `lib/products.js` owns catalog order and destinations: Oaktally, Airlophone, ReadersGuild, and Protos lead, followed by the Oarsworn and Township showcases and the Lumen and Almanack previews. Kume is last.
 - `lib/openSource.js` owns public repository links and descriptions used by the homepage, `/open-source`, and `/llms.txt`.
 - `lib/studioProducts.js` owns studio copy, verified media URLs, and the homepage feature order with Township first. `BrandElements` renders selected products and the compact directory from these shared sources.
 - Product captures are real app media, never recreated interfaces. Oaktally, ReadersGuild, and Protos use R2 custom domains; Airlophone uses its existing public recording. Oarsworn's full-width showcase uses a gameplay still from its R2 media domain and the app icon from its site. Lumen uses a desktop review capture with synthetic verification data hosted in R2. New hosted media belongs in R2.
 - `lib/studioFounder.js` owns factual founder text and the supplied dark portrait, hosted in R2 at `media.oaktally.app/echoforge/2026-11-05/`. `FounderPortrait` uses a consistent 4:5 crop and `STUDIO_FOUNDER.name` for the public caption. Full legal-name data remains separate.
 - `lib/studioLegal.js` owns existing policy destinations. Legal policy contents are unchanged.
 - EchoForge is the public brand operated by Pelagos Hill LLC. Lumen links to its operator disclosure on /legal. Township links to its public website. Township's feature uses the product's published day and dusk artwork. Do not infer a current city from legacy bios.
-- Almanack uses a compact catalog entry linking to `usealmanack.com`. Legacy product and policy redirects live in `next.config.mjs`.
+- Almanack is featured on the homepage and Products page with its existing web screenshot and a link to `usealmanack.com`. Legacy product and policy redirects live in `next.config.mjs`.
 
 ## Motion and branding
 - `BrandMotion` owns tween-based hero pointer/scroll depth, viewport/background-aware line movement, staggered reveals, and layered product captures. Hero artwork has extra vertical coverage so parallax cannot expose an edge above the divider.

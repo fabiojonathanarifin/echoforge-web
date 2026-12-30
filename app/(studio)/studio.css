@@ -18,7 +18,7 @@ html:has(.echo-studio) body { background-color: var(--background); transition: n
   --echo-art-air: #171b21;
   --echo-art-read: #231e1b;
   --echo-art-protos: #1f2120;
-  --echo-lumen-preview-width: min(88%, 680px);
+  --echo-desktop-preview-width: min(88%, 680px);
   --echo-showcase-duration: 420ms;
   --echo-radius: 12px;
   --echo-body: clamp(.94rem, 1.1vw, 1.05rem);
@@ -97,7 +97,7 @@ html:has(.echo-studio) body { background-color: var(--background); transition: n
 .echo-product-airlophone { --echo-art-oak: var(--echo-art-air); }
 .echo-product-readers { --echo-art-oak: var(--echo-art-read); }
 .echo-product-protos { --echo-art-oak: var(--echo-art-protos); }
-.echo-product-oarsworn, .echo-home-selected :is(.echo-product-township, .echo-product-lumen) { grid-column: 1 / -1; }
+.echo-selected :is(.echo-product-oarsworn, .echo-product-township) { grid-column: 1 / -1; }
 .echo-product-art.echo-cover-art { height: auto; aspect-ratio: 5 / 2; background: var(--echo-surface); isolation: isolate; }
 .echo-cover-art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
 .echo-cover-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--echo-bg), transparent 55%); opacity: .85; pointer-events: none; }
@@ -135,8 +135,8 @@ html:has(.echo-studio) body { background-color: var(--background); transition: n
 .echo-product-art:hover .echo-product-screen, .echo-product-art:focus-within .echo-product-screen { transform: translateY(-10px); }
 .echo-web-art .echo-screen-depth { width: 88%; left: 12%; top: 25%; }
 .echo-web-art .echo-product-screen { border-radius: 10px; }
-.echo-product-lumen .echo-web-art { height: auto; padding-block-end: var(--echo-space); background: var(--echo-surface); }
-.echo-product-lumen .echo-web-art .echo-screen-depth { position: relative; inset: auto; width: var(--echo-lumen-preview-width); margin-inline: auto; }
+.echo-product:is(.echo-product-lumen, .echo-product-almanack) .echo-web-art { height: auto; padding-block-end: var(--echo-space); background: var(--echo-surface); }
+.echo-product:is(.echo-product-lumen, .echo-product-almanack) .echo-web-art .echo-screen-depth { position: relative; inset: auto; width: var(--echo-desktop-preview-width); margin-inline: auto; }
 .echo-paired-art .echo-screen-depth { left: 17%; }
 .echo-secondary-screen { position: absolute; width: 43%; left: 52%; top: 155px; border: 4px solid var(--echo-bg); border-radius: 24px; overflow: hidden; box-shadow: 0 20px 70px var(--echo-bg); }
 .echo-detail-screen { top: 205px; width: 45%; border-radius: 12px; }
@@ -204,8 +204,7 @@ html:has(.echo-studio) body { background-color: var(--background); transition: n
 .echo-legal > section > div { display: flex; gap: 40px; }
 .echo-legal a { display: inline-flex; align-items: center; gap: 16px; min-height: 44px; font-size: .85rem; color: var(--echo-muted); }
 @media (min-width: 1000px) {
-  .echo-selected:not(.echo-home-selected) .echo-product:nth-child(even),
-  .echo-home-selected .echo-product:nth-child(even of :not(.echo-product-township, .echo-product-oarsworn, .echo-product-lumen)) { margin-top: 80px; }
+  .echo-selected .echo-product:nth-child(even of :not(.echo-product-township, .echo-product-oarsworn)) { margin-top: 80px; }
 }
 @media (max-width: 900px) {
   .echo-directory { column-gap: 30px; }

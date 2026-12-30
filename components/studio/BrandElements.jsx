@@ -44,7 +44,7 @@ export function ProductCollection({ compact = false }) {
 
 export function SelectedProducts({ isHomepage = false }) {
   const collection = isHomepage ? HOME_FEATURED_PRODUCTS : products.filter(isFeaturedProduct);
-  return <div className={isHomepage ? "echo-selected echo-home-selected" : "echo-selected"}>{collection.map((product, index) => {
+  return <div className="echo-selected">{collection.map((product, index) => {
     const detail = STUDIO_PRODUCTS[product.name];
     return <BrandReveal as="article" delay={(index % 2) * 0.1} className={`echo-product echo-product-${detail.tone}`} key={product.name}>
       <ProductStage name={product.name} media={detail.media}>

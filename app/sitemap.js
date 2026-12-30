@@ -6,7 +6,7 @@ import { getInternalStudioRoutes } from "@/lib/studioSeo";
 
 const CATALOG_UPDATED = new Date("2026-12-01");
 const PRODUCTS_UPDATED = new Date("2026-12-30");
-const SHOWCASE_UPDATED = new Date("2026-12-04");
+const SHOWCASE_UPDATED = new Date("2026-12-30");
 const COMPANY_UPDATED = new Date("2026-12-01");
 const VIAL_UPDATED = new Date("2026-06-15");
 const VIAL_FAQ_UPDATED = new Date("2026-06-12");
