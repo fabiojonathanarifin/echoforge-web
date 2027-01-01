@@ -43,7 +43,8 @@ const SECTIONS = [
 
 const PROCESSORS = [
   { name: "Supabase", role: "Sign-in, database and file storage", href: "https://supabase.com/privacy" },
-  { name: "DeepInfra", role: "Speech-to-text transcription (Whisper)", href: "https://deepinfra.com/privacy" },
+  { name: "Soniox", role: "Speech-to-text for recordings under the Soniox disclosure", href: "https://soniox.com/policies/privacy-policy" },
+  { name: "DeepInfra", role: "Speech-to-text for older versions of Relic", href: "https://deepinfra.com/privacy" },
   { name: "OpenRouter", role: "Routes AI requests to the language and vision models below", href: "https://openrouter.ai/privacy" },
   { name: "Google (Gemini)", role: "Primary language and vision model, reached through OpenRouter", href: "https://policies.google.com/privacy" },
   { name: "DeepSeek", role: "Fallback language model, reached through OpenRouter", href: "https://www.deepseek.com" },
@@ -145,10 +146,14 @@ export default function RelicPrivacyPage() {
 
       <Section id="ai" title="How AI processing works">
         <P>
-          To turn a note into structured details and briefs, Relic sends the relevant content to AI providers:
-          audio to DeepInfra for transcription (Whisper), along with the names of your recent contacts so they are spelled correctly, and transcripts, notes and contact details to language
-          models through OpenRouter (Google Gemini first, DeepSeek as a fallback). Card photos go to vision
-          models through OpenRouter.
+          When you allow Soniox processing in the app, Relic sends your recording and up to 30 recent
+          contact names to Soniox for transcription and spelling. Relic requests deletion of the audio
+          and transcript from Soniox after processing. Older versions of Relic use DeepInfra for transcription
+          under their own in-app disclosure.
+        </P>
+        <P>
+          Relic sends transcripts, notes and relevant contact details through OpenRouter to Google Gemini
+          or DeepSeek to extract details and write briefs. Card photos go to vision models through OpenRouter.
         </P>
         <P>
           Relic asks for your permission in the app before it sends anything to these providers. You can turn
