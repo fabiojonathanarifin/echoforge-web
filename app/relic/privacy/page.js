@@ -242,16 +242,18 @@ export default function RelicPrivacyPage() {
           <li>
             <Strong>Export.</Strong> Export all your contacts as vCard or CSV in Settings, on any plan.
           </li>
-          <li>
-            <Strong>Delete your account.</Strong> Go to Settings, then Delete account. This immediately deletes
-            your account, contacts, notes, recordings and briefs from our servers and revokes Sign in with Apple.
-            Purchase records we must keep for billing and tax, and analytics events (until they expire after up
-            to 12 months), are not part of this deletion. You can also email {PRIVACY_EMAIL} and we will delete
-            your data for you.
+          <li id="delete-account" className="scroll-mt-24">
+            <Strong>Delete your Relic account.</Strong> In Relic, go to Settings and tap Delete account.
+            If you no longer have the app, <A href={`mailto:${PRIVACY_EMAIL}?subject=Delete%20my%20Relic%20account`}>email our privacy team</A>{" "}
+            from the address you use to sign in. We may ask you to verify that the account is yours.
+            Deletion removes your account, contacts, notes, recordings and briefs from our servers.
+            We keep purchase records as needed for billing and tax. Analytics events expire within 12 months.
           </li>
           <li>
-            <Strong>Your subscription.</Strong> Deleting your account does not cancel an App Store subscription.
-            Cancel it in your Apple ID subscription settings.
+            <Strong>Manage your subscription.</Strong> Your subscription renews through the store where you bought it,
+            independently of your Relic account. Manage or cancel in{" "}
+            <A href="https://apps.apple.com/account/subscriptions">Apple subscriptions</A> or{" "}
+            <A href="https://play.google.com/store/account/subscriptions">Google Play subscriptions</A>.
           </li>
           <li>
             <Strong>Permissions.</Strong> Turn off microphone, camera, calendar or notification
